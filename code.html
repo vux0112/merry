@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas</title>
+
+<style>
+    body {
+        margin: 0;
+        width: 100vw;
+        height: 100vh;
+        background: radial-gradient(circle at top, #1a2a6c, #000);
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        color: white;
+        text-align: center;
+    }
+
+    .container {
+        padding: 20px;
+        z-index: 2;
+    }
+
+    .title {
+        font-size: clamp(32px, 8vw, 56px);
+        font-weight: bold;
+        animation: glow 3s ease-in-out infinite;
+    }
+
+    .sub {
+        margin-top: 12px;
+        font-size: clamp(18px, 5vw, 28px);
+        min-height: 1.5em;
+        opacity: 0.95;
+    }
+
+    @keyframes glow {
+        0% { text-shadow: 0 0 10px red; }
+        50% { text-shadow: 0 0 25px gold; }
+        100% { text-shadow: 0 0 10px red; }
+    }
+
+    /* Tuyết */
+    .snow {
+        position: absolute;
+        top: -10px;
+        color: white;
+        user-select: none;
+        pointer-events: none;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="title">🎄 MERRY 🎄 CHRISTMAS </div>
+    <div class="sub" id="typing"></div>
+</div>
+
+<script>
+    /* Typing effect */
+    const text = "Chúc Dương Giáng Sinh vui vẻ ❄️";
+    let index = 0;
+    const speed = 120;
+    const typingEl = document.getElementById("typing");
+
+    function typeText() {
+        if (index < text.length) {
+            typingEl.textContent += text.charAt(index);
+            index++;
+            setTimeout(typeText, speed);
+        }
+    }
+    typeText();
+
+    /* Tuyết rơi */
+    function createSnow() {
+        const snow = document.createElement("div");
+        snow.className = "snow";
+        snow.textContent = "❄";
+        snow.style.left = Math.random() * window.innerWidth + "px";
+        snow.style.fontSize = (10 + Math.random() * 20) + "px";
+        snow.style.opacity = Math.random();
+        snow.style.animationDuration = (3 + Math.random() * 5) + "s";
+        document.body.appendChild(snow);
+
+        setTimeout(() => snow.remove(), 8000);
+    }
+
+    setInterval(createSnow, 150);
+</script>
+
+</body>
+</html>
